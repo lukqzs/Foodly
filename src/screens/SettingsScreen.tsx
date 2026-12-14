@@ -1,11 +1,10 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { INGREDIENTS, RECIPES } from '../data/catalog';
 import { matchesPreferences } from '../data/filter';
 import { DEFAULT_SETTINGS, loadSettings, saveSettings } from '../data/settings';
 import type { Allergen, Diet, Difficulty, MealType, PlanSettings, Preferences, UserSettings } from '../data/types';
-
-const C = { bg: '#F6F7F2', card: '#FFFFFF', text: '#172E26', muted: '#64766C', accent: '#225C46', soft: '#E4EBD8', warn: '#D87550' };
+import { C, Card, MEAL_LABELS, Stepper, ui } from '../ui';
 
 const DIETS: [Diet, string][] = [['none', 'Bez omezení'], ['vegetarian', 'Vegetariánské'], ['vegan', 'Veganské'], ['pescatarian', 'Pescetariánské']];
 const ALLERGENS: [Allergen, string][] = [
@@ -15,7 +14,7 @@ const ALLERGENS: [Allergen, string][] = [
 ];
 const PREP: [number | null, string][] = [[15, '15 min'], [30, '30 min'], [45, '45 min'], [60, '60 min'], [null, 'Bez limitu']];
 const DIFFICULTY: [Difficulty, string][] = [['easy', 'Snadné'], ['medium', 'Střední'], ['hard', 'Náročné']];
-const MEALS: [MealType, string][] = [['breakfast', 'Snídaně'], ['lunch', 'Oběd'], ['dinner', 'Večeře'], ['snack', 'Svačina']];
+const MEALS = Object.entries(MEAL_LABELS) as [MealType, string][];
 const WEEKDAYS = ['Po', 'Út', 'St', 'Čt', 'Pá', 'So', 'Ne'];
 
 const toggle = <T,>(list: T[], item: T) => (list.includes(item) ? list.filter((x) => x !== item) : [...list, item]);
@@ -66,17 +65,17 @@ export default function SettingsScreen() {
   };
 
   return (
-    <View style={s.screen}>
-      <ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">
-        <Text style={s.title}>Moje preference</Text>
-        <Text style={s.subtitle}>Jídelníček podle tvého dne</Text>
+    <View style={ui.screen}>
+      <ScrollView contentContainerStyle={ui.content} keyboardShouldPersistTaps="handled">
+        <Text style={ui.title}>Moje preference</Text>
+        <Text style={ui.subtitle}>Jídelníček podle tvého dne</Text>
 
         <View style={s.match} accessibilityLiveRegion="polite">
           <Text style={s.matchNum}>{matching} z {RECIPES.length}</Text>
           <Text style={s.matchText}>receptů v katalogu odpovídá tvému nastavení{matching === 0 ? '. Zkus omezení uvolnit.' : '.'}</Text>
         </View>
 
-        <Text style={s.section}>Preference a omezení</Text>
+        <Text style={ui.section}>Preference a omezení</Text>
         <Card label="Způsob stravování">
           <Chips options={DIETS} isOn={(d) => p.diet === d} onPress={(d) => setPref({ diet: d })} />
         </Card>
@@ -107,13 +106,13 @@ export default function SettingsScreen() {
           <Chips options={DIFFICULTY} isOn={(d) => p.maxDifficulty === d} onPress={(d) => setPref({ maxDifficulty: d })} />
         </Card>
 
-        <Text style={s.section}>Parametry jídelníčku</Text>
+        <Text style={ui.section}>Parametry jídelníčku</Text>
         <Card label="Počet porcí" hint="Pro kolik lidí vaříš. Podle toho se přepočítá nákup.">
           <Stepper value={plan.servings} min={1} max={10} onChange={(v) => setPlan({ servings: v })} label="porce" />
         </Card>
         <Card label="Jídla, která plánovat">
           <Chips options={MEALS} isOn={(m) => plan.mealTypes.includes(m)} onPress={(m) => setPlan({ mealTypes: toggle(plan.mealTypes, m) })} />
-          {plan.mealTypes.length === 0 && <Text style={s.error}>Vyber alespoň jedno jídlo.</Text>}
+          {plan.mealTypes.length === 0 && <Text style={ui.error}>Vyber alespoň jedno jídlo.</Text>}
         </Card>
         <Card label="Počet dní">
           <Stepper value={plan.days} min={1} max={7} onChange={(v) => setPlan({ days: v })} label="dní" />
@@ -135,7 +134,7 @@ export default function SettingsScreen() {
             style={s.input} value={kcalText} onChangeText={(t) => { setKcalText(t.replace(/\D/g, '')); setStatus('dirty'); }}
             keyboardType="number-pad" placeholder="Bez cíle, např. 2000" placeholderTextColor={C.muted} accessibilityLabel="Denní cíl kalorií"
           />
-          {kcalInvalid && <Text style={s.error}>Zadej číslo mezi 800 a 5000 kcal.</Text>}
+          {kcalInvalid && <Text style={ui.error}>Zadej číslo mezi 800 a 5000 kcal.</Text>}
         </Card>
 
         <Pressable
@@ -143,21 +142,11 @@ export default function SettingsScreen() {
           accessibilityState={{ disabled: !canSave }}>
           <Text style={s.saveText}>{status === 'saved' ? 'Uloženo ✓' : 'Uložit preference'}</Text>
         </Pressable>
-        {status === 'error' && <Text style={[s.error, { textAlign: 'center' }]}>Uložení se nepovedlo. Zkus to znovu.</Text>}
+        {status === 'error' && <Text style={[ui.error, { textAlign: 'center' }]}>Uložení se nepovedlo. Zkus to znovu.</Text>}
         <Pressable onPress={() => { setSettings(DEFAULT_SETTINGS); setKcalText(''); setStatus('dirty'); }} accessibilityRole="button">
-          <Text style={s.reset}>Obnovit výchozí nastavení</Text>
+          <Text style={ui.link}>Obnovit výchozí nastavení</Text>
         </Pressable>
       </ScrollView>
-    </View>
-  );
-}
-
-function Card({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
-  return (
-    <View style={s.card}>
-      <Text style={s.label}>{label}</Text>
-      {hint && <Text style={s.hint}>{hint}</Text>}
-      {children}
     </View>
   );
 }
@@ -177,31 +166,10 @@ function Chips<T>({ options, isOn, onPress }: { options: [T, string][]; isOn: (v
   );
 }
 
-function Stepper({ value, min, max, onChange, label }: { value: number; min: number; max: number; onChange: (v: number) => void; label: string }) {
-  return (
-    <View style={s.stepper}>
-      <Pressable style={s.stepBtn} disabled={value <= min} onPress={() => onChange(value - 1)} accessibilityRole="button" accessibilityLabel={`Méně, ${label}`}>
-        <Text style={[s.stepBtnText, value <= min && { opacity: 0.3 }]}>−</Text>
-      </Pressable>
-      <Text style={s.stepValue}>{value} <Text style={s.hint}>{label}</Text></Text>
-      <Pressable style={s.stepBtn} disabled={value >= max} onPress={() => onChange(value + 1)} accessibilityRole="button" accessibilityLabel={`Více, ${label}`}>
-        <Text style={[s.stepBtnText, value >= max && { opacity: 0.3 }]}>+</Text>
-      </Pressable>
-    </View>
-  );
-}
-
 const s = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: C.bg },
-  content: { padding: 20, paddingTop: 64, paddingBottom: 48, gap: 12, maxWidth: 520, width: '100%', alignSelf: 'center' },
-  title: { fontSize: 28, fontWeight: '700', color: C.accent },
-  subtitle: { fontSize: 15, color: C.muted, marginBottom: 4 },
   match: { backgroundColor: C.accent, borderRadius: 20, padding: 16 },
   matchNum: { color: '#FFFFFF', fontSize: 22, fontWeight: '700' },
   matchText: { color: '#E4EBD8', fontSize: 14, marginTop: 2 },
-  section: { fontSize: 13, fontWeight: '700', color: C.muted, letterSpacing: 1, textTransform: 'uppercase', marginTop: 12 },
-  card: { backgroundColor: C.card, borderRadius: 20, padding: 16, gap: 10 },
-  label: { fontSize: 16, fontWeight: '600', color: C.text },
   hint: { fontSize: 13, color: C.muted, flexShrink: 1 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: { minHeight: 40, paddingHorizontal: 14, borderRadius: 20, backgroundColor: C.soft, justifyContent: 'center' },
@@ -212,13 +180,7 @@ const s = StyleSheet.create({
   input: { minHeight: 44, borderRadius: 14, backgroundColor: C.bg, paddingHorizontal: 14, fontSize: 15, color: C.text },
   addBtn: { minHeight: 44, paddingHorizontal: 16, borderRadius: 14, backgroundColor: C.accent, justifyContent: 'center' },
   addBtnText: { color: '#FFFFFF', fontWeight: '600' },
-  stepper: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: C.bg, borderRadius: 14 },
-  stepBtn: { width: 48, height: 44, alignItems: 'center', justifyContent: 'center' },
-  stepBtnText: { fontSize: 22, color: C.accent, fontWeight: '600' },
-  stepValue: { fontSize: 17, fontWeight: '600', color: C.text },
   switchRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
-  error: { color: C.warn, fontSize: 13 },
   save: { marginTop: 12, minHeight: 52, borderRadius: 26, backgroundColor: C.warn, alignItems: 'center', justifyContent: 'center' },
   saveText: { color: '#FFFFFF', fontSize: 16, fontWeight: '700' },
-  reset: { textAlign: 'center', color: C.muted, fontSize: 14, padding: 8, textDecorationLine: 'underline' },
 });

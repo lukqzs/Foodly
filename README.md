@@ -4,7 +4,9 @@ Mobile application for meal planning, recipe selection and shopping list generat
 
 Mobilní aplikace (Expo / React Native + TypeScript) pro plánování jídel. Recepty se získávají swipováním krátkých videí.
 
-Hotovo: cíl 1 (návrh dat, `docs/datovy-navrh.md`) a cíl 2 (obrazovka nastavení).
+Hotovo:
+- listopad: návrh dat (`docs/datovy-navrh.md`) a uživatelské nastavení
+- prosinec: sestavení jídelníčku a výběr receptů swipováním (`docs/jidelnicek-a-vyber.md`)
 
 ## Spuštění
 
@@ -12,8 +14,9 @@ Hotovo: cíl 1 (návrh dat, `docs/datovy-navrh.md`) a cíl 2 (obrazovka nastaven
 npm install
 npm run web      # v prohlížeči
 npm start        # na telefonu: naskenuj QR kód v aplikaci Expo Go
-npm test         # testy filtru receptů
+npm test         # testy filtru receptů a sestavení jídelníčku
 npm run typecheck
+npx expo lint
 ```
 
 ## Kde co je
@@ -25,4 +28,12 @@ npm run typecheck
 | `src/data/catalog.ts` | Ukázkový katalog surovin a receptů |
 | `src/data/filter.ts` | Filtr receptů podle preferencí a omezení |
 | `src/data/settings.ts` | Načtení a uložení nastavení do telefonu |
-| `src/screens/SettingsScreen.tsx` | Cíl 2: obrazovka „Moje preference“ |
+| `src/screens/SettingsScreen.tsx` | Obrazovka „Moje preference“ (nastavení) |
+| `docs/jidelnicek-a-vyber.md` | Prosinec: popis sestavení jídelníčku a výběru receptů |
+| `src/data/planner.ts` | Výběr vhodných jídel a sestavení plánu (+ `planner.test.ts`) |
+| `src/data/store.ts` | Uložení swipů a jídelníčku do telefonu |
+| `src/app/` | Navigace: 4 záložky (Recepty, Výběr, Jídelníček, Nastavení) |
+| `src/screens/FeedScreen.tsx` | Swipování receptů |
+| `src/screens/SelectionScreen.tsx` | Úprava výběru a vytvoření plánu |
+| `src/screens/PlanScreen.tsx` | Hotový jídelníček po dnech |
+| `src/ui.tsx` | Sdílené barvy a prvky (karta, stepper, tlačítko) |

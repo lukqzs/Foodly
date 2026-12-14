@@ -51,6 +51,7 @@ export interface Recipe {
 export interface SwipeDecision {
   recipeId: string;
   decision: 'like' | 'skip';
+  timesPerWeek?: number; // jen u 'like': kolikrát recept zařadit do plánu
   at: string; // ISO datum a čas
 }
 
@@ -60,6 +61,15 @@ export interface MealPlanEntry {
   mealType: MealType;
   recipeId: string;
   servings: number;
+  leftover?: boolean; // oběd ze včerejší večeře, nevaří se znovu
+}
+
+/** Výsledek sestavení jídelníčku. */
+export interface MealPlan {
+  createdAt: string;
+  entries: MealPlanEntry[];
+  emptySlots: { date: string; mealType: MealType }[]; // jídla, pro která nebyl vhodný recept
+  unusedRecipeIds: string[]; // vybrané recepty, které se do plánu nevešly
 }
 
 export interface ShoppingItem {

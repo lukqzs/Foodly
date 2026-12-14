@@ -86,6 +86,7 @@ CREATE TABLE recipe_diet (
 CREATE TABLE swipe_decision (
   recipe_id  VARCHAR(50) NOT NULL,
   decision   ENUM('like','skip') NOT NULL COMMENT 'like = uložený recept',
+  times_per_week TINYINT UNSIGNED NULL COMMENT 'jen u like: kolikrát zařadit do plánu',
   decided_at DATETIME NOT NULL,
   PRIMARY KEY (recipe_id),
   CONSTRAINT fk_swipe_recipe FOREIGN KEY (recipe_id) REFERENCES recipe (id) ON DELETE CASCADE
@@ -97,6 +98,7 @@ CREATE TABLE meal_plan_entry (
   meal_type ENUM('breakfast','lunch','dinner','snack') NOT NULL,
   recipe_id VARCHAR(50) NOT NULL,
   servings  TINYINT UNSIGNED NOT NULL,
+  leftover  BOOLEAN NOT NULL DEFAULT FALSE COMMENT 'oběd ze včerejší večeře',
   PRIMARY KEY (id),
   UNIQUE KEY uq_plan_slot (plan_date, meal_type),
   CONSTRAINT fk_plan_recipe FOREIGN KEY (recipe_id) REFERENCES recipe (id)
