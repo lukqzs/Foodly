@@ -21,6 +21,7 @@ export default function FeedScreen() {
     Promise.all([loadSettings(), loadSwipes()]).then(([s, w]) => { setSettings(s); setSwipes(w); });
   }, []));
 
+  // ÚKOL 1.1: ve feedu se ukazují jen recepty, které odpovídají nastavení
   const queue = useMemo(
     () => (settings ? RECIPES.filter((r) => matchesPreferences(r, settings.preferences, INGREDIENTS) && !swipes.some((s) => s.recipeId === r.id)) : []),
     [settings, swipes],

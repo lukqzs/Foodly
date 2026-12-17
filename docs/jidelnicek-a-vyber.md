@@ -83,3 +83,24 @@ Z hotového jídelníčku se jde tlačítkem zpět do výběru, upravit ho a pl�
 - `MealPlan`: výsledek sestavení (položky, prázdná místa, nevešlé recepty).
 
 ER diagram (`docs/foodly.mwb`, `docs/foodly-er-diagram.png`) má tyto sloupce doplněné.
+
+---
+
+## Odkud jsou recepty
+
+Recepty jsou zatím **natvrdo v kódu** (hardcoded), v souboru `src/data/catalog.ts`:
+
+- `INGREDIENTS`: 26 surovin, u každé kategorie a alergeny,
+- `RECIPES`: 10 ukázkových receptů (typy jídla, strava, čas, obtížnost, kalorie, suroviny).
+
+Aplikace je načítá přímo z tohoto souboru, nic se nestahuje z internetu ani z databáze. Videa (`Recipe.video`) zatím chybí, proto karta ukazuje „Video doplníme při kurátorství“.
+
+Plán do budoucna (viz `docs/datovy-navrh.md`, část 1.2): recepty se ručně vyberou z reels/TikToků, uloží do databáze podle schématu `docs/foodly-schema.sql` a aplikace je bude stahovat ze serveru. Ostatní kód se nemusí měnit, protože pracuje jen s typem `Recipe`.
+
+## Kde je v kódu výběr jídel podle nastavení (úkol 1.1)
+
+V kódu je označený poznámkou `ÚKOL 1.1`:
+
+1. `src/data/filter.ts`, funkce `matchesPreferences`: pravidla (strava, čas, obtížnost, alergeny, vyloučené suroviny).
+2. `src/data/planner.ts`, funkce `suitableRecipes`: pravidla + typ jídla, používá ji sestavení jídelníčku.
+3. `src/screens/FeedScreen.tsx`: feed ukazuje jen recepty, které projdou nastavením.

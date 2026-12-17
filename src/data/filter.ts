@@ -5,6 +5,8 @@ const DIFFICULTY_ORDER: Difficulty[] = ['easy', 'medium', 'hard'];
 // "Arašídy" i "arasidy" musí najít totéž
 const normalize = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
 
+// ===== ÚKOL 1.1: VÝBĚR JÍDEL PODLE NASTAVENÍ (pravidla) =====
+// Recept projde, jen když sedí strava, čas přípravy, obtížnost, alergeny a vyloučené suroviny.
 /** Projde recept přes preference a omezení uživatele. Používá feed i plánovač jídelníčku. */
 export function matchesPreferences(recipe: Recipe, prefs: Preferences, ingredients: Record<string, Ingredient>): boolean {
   if (prefs.diet !== 'none' && !recipe.diets.includes(prefs.diet)) return false;

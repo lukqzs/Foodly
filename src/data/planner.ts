@@ -16,6 +16,8 @@ export function planStartDate(today: Date, startDay: number): Date {
 }
 
 /** 1.1 Výběr vhodných jídel: recepty, které se hodí na dané jídlo a projdou preferencemi a omezeními. */
+// ===== ÚKOL 1.1: VÝBĚR VHODNÝCH JÍDEL PRO JÍDELNÍČEK =====
+// Vhodný recept = hodí se na dané jídlo (snídaně, oběd, ...) + projde nastavením (matchesPreferences v filter.ts).
 export function suitableRecipes(recipes: Recipe[], ingredients: Record<string, Ingredient>, settings: UserSettings, mealType: MealType): Recipe[] {
   return recipes.filter((r) => r.mealTypes.includes(mealType) && matchesPreferences(r, settings.preferences, ingredients));
 }
