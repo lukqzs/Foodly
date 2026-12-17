@@ -124,7 +124,7 @@ function RecipeCard({ recipe }: { recipe: Recipe }) {
 
 const s = StyleSheet.create({
   wrap: { paddingHorizontal: 20, paddingTop: 64, paddingBottom: 12, gap: 8, maxWidth: 520, width: '100%', alignSelf: 'center' },
-  card: { flex: 1, backgroundColor: C.card, borderRadius: 28, overflow: 'hidden', marginTop: 8, shadowColor: '#000', shadowOpacity: 0.08, shadowRadius: 16, elevation: 3 },
+  card: { flex: 1, maxHeight: 600, backgroundColor: C.card, borderRadius: 28, overflow: 'hidden', marginTop: 8, shadowColor: '#000', shadowOpacity: 0.08, shadowRadius: 16, elevation: 3 },
   video: { flex: 1, backgroundColor: C.accent, alignItems: 'center', justifyContent: 'center', padding: 16 },
   videoText: { color: '#E4EBD8', fontSize: 15, fontWeight: '600' },
   body: { padding: 20, gap: 6 },
