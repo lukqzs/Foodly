@@ -1,7 +1,7 @@
 import { DefaultTheme, ThemeProvider } from 'expo-router';
 import { Tabs } from 'expo-router/tabs';
 import { StatusBar } from 'expo-status-bar';
-import { Text, View, type ColorValue } from 'react-native';
+import { Platform, Text, View, type ColorValue } from 'react-native';
 import { C } from '../ui';
 
 function TabIcon({ glyph, color }: { glyph: string; color: ColorValue }) {
@@ -9,6 +9,11 @@ function TabIcon({ glyph, color }: { glyph: string; color: ColorValue }) {
 }
 
 // Aplikace je vždy světlá a na širokém monitoru zůstane ve sloupci velikosti telefonu
+// Rozšíření Dark Reader by jinak aplikaci přebarvilo na tmavo
+if (Platform.OS === 'web' && !document.querySelector('meta[name="darkreader-lock"]')) {
+  document.head.appendChild(Object.assign(document.createElement('meta'), { name: 'darkreader-lock' }));
+}
+
 const theme = { ...DefaultTheme, colors: { ...DefaultTheme.colors, background: C.bg, card: C.card } };
 
 export default function Layout() {
