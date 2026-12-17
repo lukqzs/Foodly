@@ -57,10 +57,12 @@ export default function PlanScreen() {
           </Text>
         )}
 
+        <View style={s.days}>
         {days.map((date) => {
           const slots = MEAL_ORDER.filter((m) => plan.entries.some((e) => e.date === date && e.mealType === m) || plan.emptySlots.some((e) => e.date === date && e.mealType === m));
           return (
-            <Card key={date} label={formatDay(date)}>
+            <View key={date} style={s.day}>
+            <Card label={formatDay(date)}>
               {slots.map((mealType) => {
                 const entry = plan.entries.find((e) => e.date === date && e.mealType === mealType);
                 const recipe = entry && RECIPES.find((r) => r.id === entry.recipeId);
@@ -85,8 +87,10 @@ export default function PlanScreen() {
                 Celkem {kcal[date] ?? 0} kcal na osobu{target ? ` z ${target}` : ''} (orientačně)
               </Text>
             </Card>
+            </View>
           );
         })}
+        </View>
 
         <PrimaryButton title="Upravit výběr a vytvořit znovu" onPress={() => router.navigate('/vyber')} />
       </ScrollView>
@@ -95,6 +99,9 @@ export default function PlanScreen() {
 }
 
 const s = StyleSheet.create({
+  // Dny vedle sebe, když je displej dost široký
+  days: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
+  day: { flexGrow: 1, flexBasis: 300 },
   warn: { backgroundColor: '#FBE9E1', borderRadius: 16, padding: 14 },
   warnText: { color: C.text, fontSize: 14 },
   meal: { borderTopWidth: 1, borderTopColor: C.soft, paddingTop: 10, gap: 2 },

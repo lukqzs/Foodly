@@ -42,7 +42,7 @@ export function PrimaryButton({ title, onPress, disabled }: { title: string; onP
 
 export const ui = StyleSheet.create({
   screen: { flex: 1, backgroundColor: C.bg },
-  content: { padding: 20, paddingTop: 64, paddingBottom: 48, gap: 12, maxWidth: 520, width: '100%', alignSelf: 'center' },
+  content: { padding: 20, paddingTop: 64, paddingBottom: 48, gap: 12, maxWidth: 960, width: '100%', alignSelf: 'center' },
   title: { fontSize: 28, fontWeight: '700', color: C.accent },
   subtitle: { fontSize: 15, color: C.muted, marginBottom: 4 },
   section: { fontSize: 13, fontWeight: '700', color: C.muted, letterSpacing: 1, textTransform: 'uppercase', marginTop: 12 },
